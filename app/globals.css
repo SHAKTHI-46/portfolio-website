@@ -1,26 +1,99 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --bg-editorial: #f7f6f2;
+  --bg-card: #ffffff;
+  --ink-primary: #171717;
+  --ink-secondary: #686868;
+  --accent-blue: #4353ff;
+  --accent-coral: #ff7043;
+  --border-hairline: #e5e5e5;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg-editorial);
+  --color-surface: var(--bg-card);
+  --color-foreground: var(--ink-primary);
+  --color-muted: var(--ink-secondary);
+  --color-accent: var(--accent-blue);
+  --color-coral: var(--accent-coral);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }
 
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-editorial);
+  color: var(--ink-primary);
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-sans);
+  line-height: 1.65;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Accessible visually-hidden utility (keeps focusable skip links visible on focus) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* High-contrast keyboard focus indicator */
+:where(a:any-link, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 3px;
+}
+
+/* Editorial card */
+.agency-card {
+  background-color: #ffffff;
+  border: 1px solid #e5e5e5;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.agency-card:hover {
+  border-color: #c7cbff;
+  box-shadow: 0 20px 44px -18px rgba(23, 23, 23, 0.09);
+}
+
+/* Keep compatibility alias for inner case study / admin cards */
+.studio-card {
+  background-color: #ffffff;
+  border: 1px solid #e5e5e5;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #171717 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
 }
